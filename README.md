@@ -26,7 +26,6 @@ BriefReady is a project requirement analysis web application built for freelance
 briefready/
 ├── app.py                   # Flask server & POST /generate-brief API
 ├── analyzer.py              # Hybrid AI + rule-based requirement analyzer
-├── test_app.py              # Automated backend & API test suite
 ├── requirements.txt         # Python dependencies
 ├── .env.example             # Optional backend AI configuration
 ├── .gitignore
@@ -81,3 +80,32 @@ Returns JSON containing `success`, `is_relevant`, `analysis_mode`, `project_type
 ```powershell
 python -m unittest test_app.py -v
 ```
+## Live Demo
+
+**Live Application:** https://briefready-gioi.onrender.com
+
+**Health Check:** https://briefready-gioi.onrender.com/health
+
+BriefReady is deployed publicly using Render. Users can access the application through their browser without running the backend locally.
+
+## Deployment
+
+The application is deployed on Render.
+
+- **Platform:** Render
+- **Runtime:** Python 3
+- **Web Server:** Gunicorn
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app`
+- **Public URL:** https://briefready-gioi.onrender.com
+
+## Testing and Validation
+
+The deployed application has been tested with:
+
+1. A detailed e-commerce website request.
+2. A short portfolio website request.
+3. A vague business website request.
+4. An irrelevant non-project request.
+
+The tests verified project classification, requirement extraction, ambiguity detection, missing information identification, deliverable generation, and irrelevant input rejection.
