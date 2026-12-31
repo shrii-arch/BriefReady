@@ -819,6 +819,184 @@ textarea {
   flex-wrap: wrap;
 }
 
+.banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.edit-hint-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--teal-soft);
+  border: 1px dashed var(--teal-border);
+  font-size: 0.85rem;
+  color: var(--teal-hover);
+}
+
+.edit-hint-bar svg {
+  flex-shrink: 0;
+}
+
+.card-header-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.detail-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.section-edit-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+}
+
+.section-edit-btn:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.35);
+  outline-offset: 2px;
+}
+
+.edited-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.48rem;
+  border-radius: var(--radius-full);
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border: 1px solid var(--teal-border);
+}
+
+.inline-section-editor {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.inline-editor-hint {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.inline-section-editor textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-sm);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  background: #ffffff;
+  resize: vertical;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.inline-section-editor textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18);
+}
+
+.inline-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brief-doc-section {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  margin-bottom: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brief-doc-section:hover {
+  border-color: var(--teal-border);
+  box-shadow: 0 2px 10px rgba(13, 148, 136, 0.06);
+}
+
+.brief-doc-section.is-editing {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.brief-doc-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brief-doc-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.brief-doc-section-header h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.brief-doc-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brief-doc-section-header .section-edit-btn {
+  padding: 0.25rem 0.6rem;
+}
+
+.brief-doc-section:last-child {
+  margin-bottom: 0;
+}
+
 .badge-row {
   display: flex;
   flex-wrap: wrap;
@@ -1295,26 +1473,7 @@ textarea {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.6rem;
-}
-
-.brief-doc-section {
-  margin-bottom: 1.4rem;
-}
-
-.brief-doc-section:last-child {
-  margin-bottom: 0;
-}
-
-.brief-doc-section h4 {
-  font-size: 0.92rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--navy);
-  margin-bottom: 0.55rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.25rem;
 }
 
 .brief-original-quote {
@@ -1464,6 +1623,10 @@ textarea {
   }
 }
 
+.toast.toast-error {
+  border-left-color: #fb7185;
+}
+
 @media (max-width: 768px) {
   .nav-cta {
     display: none;
@@ -1512,9 +1675,19 @@ textarea {
   }
 
   .brief-document {
-    padding: 1.15rem;
+    padding: 0.85rem;
   }
 
+  .brief-doc-section {
+    padding: 0.85rem;
+  }
+
+  .banner-actions,
+  .detail-header-actions {
+    width: 100%;
+  }
+
+  .banner-actions .btn,
   .input-actions .btn,
   .brief-actions .btn {
     width: 100%;

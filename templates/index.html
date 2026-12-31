@@ -293,8 +293,24 @@
               <h2 class="results-title">Project Brief Analysis</h2>
               <p class="results-summary" id="results-summary"></p>
             </div>
-            <a href="#project-input" class="btn btn-outline btn-sm" data-scroll-input>Edit Original Request</a>
+            <div class="banner-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="copy-brief-top-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-brief-label">Copy Brief</span>
+              </button>
+              <a href="#project-input" class="btn btn-outline btn-sm" data-scroll-input>Edit Input Prompt</a>
+            </div>
           </div>
+          <p class="edit-hint-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            Every brief section is editable. Click <strong>Edit</strong> on any card or section below to customize your brief — <strong>Copy Brief</strong> always copies your latest edits.
+          </p>
           <div class="stats-strip" id="stats-strip">
             <div class="stat-pill">
               <span class="stat-value text-teal" id="stat-confirmed">0</span>
@@ -322,74 +338,109 @@
         <!-- Section 4: Three Separate Analysis Cards -->
         <div class="analysis-grid">
           <!-- A. Confirmed Requirements -->
-          <article class="analysis-card card card-confirmed">
+          <article class="analysis-card card card-confirmed" data-section="confirmed">
             <div class="analysis-card-header">
               <span class="section-letter letter-confirmed">A</span>
               <div>
                 <h3>Confirmed Requirements</h3>
                 <p>Only details clearly stated by the client</p>
               </div>
-              <span class="count-chip chip-confirmed" id="count-confirmed">0</span>
+              <div class="card-header-controls">
+                <span class="count-chip chip-confirmed" id="count-confirmed">0</span>
+                <button type="button" class="section-edit-btn" data-edit-section="confirmed" aria-label="Edit Confirmed Requirements">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  <span>Edit</span>
+                </button>
+              </div>
             </div>
             <ul class="item-list" id="confirmed-list"></ul>
+            <div class="inline-section-editor hidden" id="card-editor-confirmed"></div>
           </article>
 
           <!-- B. Unclear Requirements -->
-          <article class="analysis-card card card-unclear">
+          <article class="analysis-card card card-unclear" data-section="unclear">
             <div class="analysis-card-header">
               <span class="section-letter letter-unclear">B</span>
               <div>
                 <h3>Unclear Requirements</h3>
                 <p>Mentioned details needing further explanation</p>
               </div>
-              <span class="count-chip chip-unclear" id="count-unclear">0</span>
+              <div class="card-header-controls">
+                <span class="count-chip chip-unclear" id="count-unclear">0</span>
+                <button type="button" class="section-edit-btn" data-edit-section="unclear" aria-label="Edit Unclear Requirements">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  <span>Edit</span>
+                </button>
+              </div>
             </div>
             <ul class="item-list" id="unclear-list"></ul>
+            <div class="inline-section-editor hidden" id="card-editor-unclear"></div>
           </article>
 
           <!-- C. Missing Information -->
-          <article class="analysis-card card card-missing">
+          <article class="analysis-card card card-missing" data-section="missing">
             <div class="analysis-card-header">
               <span class="section-letter letter-missing">C</span>
               <div>
                 <h3>Missing Information</h3>
                 <p>Important details absent from the request</p>
               </div>
-              <span class="count-chip chip-missing" id="count-missing">0</span>
+              <div class="card-header-controls">
+                <span class="count-chip chip-missing" id="count-missing">0</span>
+                <button type="button" class="section-edit-btn" data-edit-section="missing" aria-label="Edit Missing Information">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  <span>Edit</span>
+                </button>
+              </div>
             </div>
             <ul class="item-list" id="missing-list"></ul>
+            <div class="inline-section-editor hidden" id="card-editor-missing"></div>
           </article>
         </div>
 
         <!-- Section 5 & 6: Deliverables & Questions -->
         <div class="details-grid">
           <!-- 5. Deliverables Checklist -->
-          <article class="card detail-card" id="deliverables-section">
+          <article class="card detail-card" id="deliverables-section" data-section="deliverables">
             <div class="detail-card-header">
               <div>
                 <span class="section-tag">Checklist</span>
                 <h3>Deliverables Checklist</h3>
-                <p>Check off tasks as you plan, review, or complete them.</p>
+                <p>Check off tasks or click Edit to modify items.</p>
               </div>
-              <span class="progress-badge" id="checklist-progress">0 / 0 completed</span>
+              <div class="detail-header-actions">
+                <span class="progress-badge" id="checklist-progress">0 / 0 completed</span>
+                <button type="button" class="section-edit-btn" data-edit-section="deliverables" aria-label="Edit Deliverables Checklist">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  <span>Edit</span>
+                </button>
+              </div>
             </div>
             <div class="progress-track" aria-hidden="true">
               <div class="progress-fill" id="checklist-progress-bar" style="width: 0%"></div>
             </div>
             <ul class="checklist" id="deliverables-list"></ul>
+            <div class="inline-section-editor hidden" id="card-editor-deliverables"></div>
           </article>
 
           <!-- 6. Questions for the Client -->
-          <article class="card detail-card" id="questions-section">
+          <article class="card detail-card" id="questions-section" data-section="questions">
             <div class="detail-card-header">
               <div>
                 <span class="section-tag">Discovery</span>
                 <h3>Questions for the Client</h3>
                 <p>Tailored directly to unclear and missing details in this message.</p>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" id="copy-questions-btn">Copy Questions</button>
+              <div class="detail-header-actions">
+                <button type="button" class="section-edit-btn" data-edit-section="questions" aria-label="Edit Questions for the Client">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-questions-btn">Copy Questions</button>
+              </div>
             </div>
             <ol class="questions-list" id="questions-list"></ol>
+            <div class="inline-section-editor hidden" id="card-editor-questions"></div>
           </article>
         </div>
 
@@ -397,9 +448,9 @@
         <article class="card brief-card" id="final-brief-section">
           <div class="brief-card-header">
             <div>
-              <span class="section-tag">Combined Document</span>
+              <span class="section-tag">Combined Document · Editable</span>
               <h3>Final Project Brief</h3>
-              <p>A single organised document ready to edit, copy, and share with your client or team.</p>
+              <p>Edit any of the six sections individually below. Every change stays in sync and is included when you click <strong>Copy Brief</strong>.</p>
             </div>
             <div class="brief-actions">
               <button type="button" class="btn btn-outline" id="edit-brief-btn">
@@ -414,7 +465,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
-                <span id="copy-brief-label">Copy Brief</span>
+                <span id="copy-brief-label" class="copy-brief-label">Copy Brief</span>
               </button>
               <button type="button" class="btn btn-secondary" id="regenerate-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -428,22 +479,12 @@
           </div>
 
           <div id="custom-edit-banner" class="edit-status-banner hidden">
-            <span>You are viewing your manually edited brief.</span>
-            <button type="button" class="link-btn" id="reset-brief-view-btn">Reset to generated version</button>
+            <span>Some sections have been edited. Copy Brief will include all of your latest changes.</span>
+            <button type="button" class="link-btn" id="reset-brief-view-btn">Reset all edits</button>
           </div>
 
-          <!-- Formatted Document View -->
+          <!-- Formatted & Per-Section Editable Document View -->
           <div class="brief-document" id="brief-document"></div>
-
-          <!-- Inline Editor View -->
-          <div class="brief-editor hidden" id="brief-editor">
-            <label for="brief-editor-textarea" class="sr-only">Edit final project brief</label>
-            <textarea id="brief-editor-textarea" rows="18"></textarea>
-            <div class="editor-actions">
-              <button type="button" class="btn btn-primary" id="save-brief-btn">Save Changes</button>
-              <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
-            </div>
-          </div>
         </article>
       </div>
     </section>
